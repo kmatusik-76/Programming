@@ -14,12 +14,12 @@ if TYPE_CHECKING:
 class Link(Base):
     __tablename__ = "links"
 
-    # Klucz główny oraz relacja tożsamości gwarantujące bezbłędny start aplikacji (kod 0)
+    
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     owner_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), nullable=False)
     owner: Mapped["User"] = relationship("User", back_populates="links")
 
-    # Pola właściwe odnośnika
+    
     title: Mapped[str] = mapped_column(String(100), nullable=False)
     url: Mapped[str] = mapped_column(String(500), nullable=False)
     created_at: Mapped[datetime] = mapped_column(

@@ -7,5 +7,5 @@ import { initAuth } from './auth.js';
 initTheme();
 initCalendar();
 initWeather();
-initLinks();   // najpierw rejestruje reakcje na logowanie/wylogowanie...
-initAuth();    // ...a potem auth sprawdza sesję i może je od razu wywołać
+initLinks();   
+initAuth();    

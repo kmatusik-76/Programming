@@ -57,7 +57,7 @@ def delete_link(
     if link is None:
         raise HTTPException(status_code=404, detail="Nie znaleziono odnośnika")
 
-    # Kluczowa obrona BOLA: obiekt musi należeć do zalogowanego użytkownika
+    
     if link.owner_id != current_user.id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

@@ -14,7 +14,7 @@ Zagadnienia cyberbezpieczeństwa:
    - WAŻNE: Payload JWT jest zakodowany Base64Url, a NIE szyfrowany – każdy może odczytać jego treść!
 """
 from datetime import datetime, timedelta, timezone
-import bcrypt
+import bcrypt 
 import jwt
 from app.core.config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
 

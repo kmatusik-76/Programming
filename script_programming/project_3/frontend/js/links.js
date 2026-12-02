@@ -216,7 +216,7 @@ export function initLinks() {
         pendingDeletes.set(id, timerId);
     });
 
-    // Bonus: asynchroniczny test osiągalności domeny
+    
     checkButton.addEventListener('click', async () => {
         const url = validateUrl();
         if (url === null) {
@@ -237,7 +237,7 @@ export function initLinks() {
         }
     });
 
-    // Sesja: panel prywatny widoczny tylko dla zalogowanego użytkownika
+    
     onLoginSuccess(() => {
         panel.classList.remove('hidden');
         loadFromServer();
@@ -246,12 +246,12 @@ export function initLinks() {
     onLogoutSuccess(() => {
         links = [];
         resetConfirmations();
-        list.replaceChildren();          // czyścimy listę z DOM
+        list.replaceChildren();          
         setStatus('');
         form.reset();
         panel.classList.add('hidden');
     });
 
-    // Start: niezalogowany użytkownik nie widzi panelu (klasa .hidden jest też w HTML)
+    
     panel.classList.add('hidden');
 }

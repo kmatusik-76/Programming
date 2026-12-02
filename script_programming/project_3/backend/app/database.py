@@ -11,16 +11,16 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from app.core.config import DATABASE_URL
 
-# Silnik bazy danych (Engine)
+
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 )
 
-# Fabryka sesji bazodanowych
+
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
-# Nowoczesna klasa bazowa modeli w SQLAlchemy 2.0 (DeclarativeBase)
+
 class Base(DeclarativeBase):
     pass
